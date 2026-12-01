@@ -17,3 +17,5 @@ env/
 Thumbs.db
 desktop.ini
 *:Zone.Identifier
+# CSDL sinh ra khi chạy app quản lý phòng trọ
+KyNghePhanMem_CNTT4/data/
