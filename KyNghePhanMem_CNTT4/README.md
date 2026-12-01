@@ -2,7 +2,18 @@
 
 **Đề tài:** Phân tích, thiết kế và xây dựng phần mềm quản lý phòng trọ theo hướng đối tượng
 
-**Sinh viên:** Đào Đức Hiếu — **Mã sinh viên:** 26ACN021
+**Nhóm 01**
+
+**Thành viên nhóm:**
+
+| STT | Lớp   | Mã sinh viên | Họ và tên        |
+|:---:|:-----:|:------------:|------------------|
+| 1   | CNTT4 | 26ACN001     | Nguyễn Bá Đạt    |
+| 2   | CNTT4 | 26BCN009     | Trần Đức Hải     |
+| 3   | CNTT4 | 26ACN020     | Nguyễn Văn Hiến  |
+| 4   | CNTT4 | 26ACN021     | Đào Đức Hiếu     |
+| 5   | CNTT4 | 26BCN010     | Hà Huy Hoàng     |
+| 6   | CNTT4 | 26BCN011     | Trần Đăng Khoa   |
 
 - Báo cáo: [docs/BaoCao.md](docs/BaoCao.md) (6 chương theo bài giảng: khảo sát, phân tích yêu cầu, thiết kế, lập trình, kiểm thử, bảo trì)
 - Phần mềm: ứng dụng web Python + Streamlit + SQLite
