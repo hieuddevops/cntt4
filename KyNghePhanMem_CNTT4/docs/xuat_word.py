@@ -180,20 +180,22 @@ def trang_bia(doc: Document, dong_bia: list[str]) -> None:
     for dong in dong_bia:
         for m in re.finditer(r"\*\*(.+?):\*\*\s*([^—*]+?)(?=\s*—|\s*\*\*|$)", dong):
             thong_tin[m.group(1).strip()] = m.group(2).strip()
-    de_tai = thong_tin.get("Đề tài", "")
     giua("ĐỀ TÀI:", 14, True, sau=4)
-    giua(de_tai.upper(), 16, True, sau=60)
+    giua(thong_tin.get("Đề tài", "").upper(), 16, True, sau=30)
 
     bang = doc.add_table(rows=0, cols=2)
     bang.alignment = WD_TABLE_ALIGNMENT.CENTER
-    for nhan, khoa in [("Sinh viên thực hiện", "Sinh viên thực hiện"),
-                       ("Mã sinh viên", "Mã sinh viên"), ("Lớp", "Lớp"),
-                       ("Giảng viên hướng dẫn", "Giảng viên hướng dẫn")]:
+    for nhan in ("Nhóm thực hiện", "Lớp", "Giảng viên hướng dẫn"):
         o = bang.add_row().cells
         o[0].width, o[1].width = Cm(6), Cm(8)
         them_chu(o[0].paragraphs[0], f"{nhan}:", dam=True, co=Pt(14))
-        them_chu(o[1].paragraphs[0], thong_tin.get(khoa, ""), co=Pt(14))
-    giua("", sau=120)
+        them_chu(o[1].paragraphs[0], thong_tin.get(nhan, ""), co=Pt(14))
+
+    thanh_vien = [d for d in dong_bia if d.strip().startswith("|")]
+    if thanh_vien:
+        giua("Thành viên nhóm", 14, True, truoc=12, sau=4)
+        bang_md(doc, thanh_vien)
+    giua("", sau=40)
     giua("Hà Nội, năm 2026", 14, True)
 
 

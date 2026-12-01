@@ -2,9 +2,20 @@
 
 **Đề tài:** Phân tích, thiết kế và xây dựng phần mềm quản lý phòng trọ theo hướng đối tượng
 
-**Sinh viên thực hiện:** Đào Đức Hiếu — **Mã sinh viên:** 26ACN021 — **Lớp:** CNTT4
+**Nhóm thực hiện:** Nhóm 01 — **Lớp:** CNTT4
 
 **Giảng viên hướng dẫn:** ……………………………
+
+| STT | Họ và tên | Mã sinh viên |
+|:---:|---|:---:|
+| 1 | Đào Đức Hiếu | 26ACN021 |
+| 2 | Trần Đức Hải | 26BCN009 |
+| 3 | Nguyễn Văn Hiến | 26ACN020 |
+| 4 | Nguyễn Bá Đạt | 26ACN001 |
+| 5 | Hà Huy Hoàng | 26BCN010 |
+| 6 | Trần Đăng Khoa | 26BCN011 |
+
+**Dùng thử trực tuyến:** https://kynghephanmem-cntt4-n1.streamlit.app/
 
 **Trường Đại học Kinh doanh và Công nghệ Hà Nội — Khoa Công nghệ thông tin**
 
@@ -28,7 +39,7 @@
 
 Ở các khu vực gần trường đại học tại Hà Nội, phần lớn sinh viên và người lao động thuê phòng trong các khu trọ do hộ gia đình tự quản lý. Chủ trọ thường ghi chép hợp đồng, chỉ số điện nước và tiền thu hằng tháng trong sổ tay, rồi nhắn tin báo tiền cho từng phòng qua Zalo. Cách làm này dễ tính nhầm tiền điện nước, khó biết phòng nào còn nợ, và khi người thuê thắc mắc thì chủ trọ phải lật lại sổ cũ.
 
-Từ thực tế đó, em chọn đề tài **"Phân tích, thiết kế và xây dựng phần mềm quản lý phòng trọ"**. Bài làm đi theo đúng tiến trình kỹ nghệ phần mềm đã học: khảo sát nghiệp vụ, phân tích và đặc tả yêu cầu, thiết kế, lập trình, kiểm thử và bảo trì. Phần mềm được phân tích, thiết kế theo hướng đối tượng với ngôn ngữ mô hình hóa UML, và được cài đặt thành một ứng dụng web chạy được bằng Python.
+Từ thực tế đó, nhóm em chọn đề tài **"Phân tích, thiết kế và xây dựng phần mềm quản lý phòng trọ"**. Bài làm đi theo đúng tiến trình kỹ nghệ phần mềm đã học: khảo sát nghiệp vụ, phân tích và đặc tả yêu cầu, thiết kế, lập trình, kiểm thử và bảo trì. Phần mềm được phân tích, thiết kế theo hướng đối tượng với ngôn ngữ mô hình hóa UML, và được cài đặt thành một ứng dụng web chạy được bằng Python.
 
 Báo cáo gồm sáu chương, ứng với sáu chương của bài giảng:
 
@@ -39,7 +50,7 @@ Báo cáo gồm sáu chương, ứng với sáu chương của bài giảng:
 5. **Kiểm thử**: kế hoạch, kiểm thử hộp đen, hộp trắng, tích hợp và hệ thống.
 6. **Bảo trì**: các loại bảo trì áp dụng cho hệ thống và hướng phát triển.
 
-Mã nguồn đi kèm nằm trong thư mục `KyNghePhanMem_CNTT4/`; hướng dẫn chạy ở tệp `README.md`.
+Mã nguồn đi kèm nằm trong thư mục `KyNghePhanMem_CNTT4/`; hướng dẫn chạy ở tệp `README.md`. Ứng dụng đã được triển khai lên Streamlit Community Cloud tại https://kynghephanmem-cntt4-n1.streamlit.app/ để thầy cô và các bạn dùng thử trực tiếp trên trình duyệt.
 
 ---
 
@@ -878,7 +889,9 @@ streamlit run app.py               # mở http://localhost:8501
 python -m pytest                   # chạy 55 ca kiểm thử
 ```
 
-Lần chạy đầu, hệ thống tự tạo `data/phongtro.db` với dữ liệu mẫu: 6 phòng, 4 người thuê, hóa đơn hai tháng gần nhất. Tài khoản chủ trọ: `chutro` / `chutro123`. Người thuê dùng thử: SĐT `0912000001`, 4 số cuối CCCD `1234`.
+Bản chạy trực tuyến: https://kynghephanmem-cntt4-n1.streamlit.app/ (dữ liệu trở về dữ liệu mẫu mỗi khi ứng dụng khởi động lại).
+
+Khi chạy trên máy, lần đầu hệ thống tự tạo `data/phongtro.db` với dữ liệu mẫu: 6 phòng, 4 người thuê, hóa đơn hai tháng gần nhất. Tài khoản chủ trọ: `chutro` / `chutro123`. Người thuê dùng thử: SĐT `0912000001`, 4 số cuối CCCD `1234`.
 
 ---
 

@@ -15,6 +15,7 @@
 | 5   | CNTT4 | 26BCN010     | Hà Huy Hoàng     |
 | 6   | CNTT4 | 26BCN011     | Trần Đăng Khoa   |
 
+- **Dùng thử trực tuyến:** https://kynghephanmem-cntt4-n1.streamlit.app/
 - Báo cáo: [docs/BaoCao.md](docs/BaoCao.md) (6 chương theo bài giảng: khảo sát, phân tích yêu cầu, thiết kế, lập trình, kiểm thử, bảo trì)
 - Phần mềm: ứng dụng web Python + Streamlit + SQLite
 
@@ -68,8 +69,12 @@ python docs/ve_so_do.py     # vẽ lại sơ đồ Mermaid ra docs/hinh/ (cần 
 python docs/xuat_word.py    # tạo docs/BaoCao.docx (không commit)
 ```
 
-Mở file trong Word, nhấn chuột phải vào mục lục → **Update Field** để cập nhật số trang.
+Mở file trong Word, nhấn chuột phải vào mục lục → **Update Field** để cập nhật số trang, rồi lưu lại trước khi đưa lên Google Drive (Google Docs không tự cập nhật mục lục kiểu Word).
 
 ## Triển khai lên web (Streamlit Community Cloud)
 
-https://kynghephanmem-cntt4-n1.streamlit.app/
+Ứng dụng đang chạy tại: **https://kynghephanmem-cntt4-n1.streamlit.app/** (tài khoản dùng thử như bảng ở trên).
+
+Cấu hình trên share.streamlit.io: repo `hieuddevops/cntt4`, nhánh `main`, main file path `KyNghePhanMem_CNTT4/app.py`. Mỗi lần push lên `main`, Streamlit Cloud tự cập nhật ứng dụng.
+
+Lưu ý: CSDL SQLite trên Streamlit Cloud trở về dữ liệu mẫu mỗi khi ứng dụng khởi động lại (sau khi deploy hoặc sau thời gian không có người dùng).
