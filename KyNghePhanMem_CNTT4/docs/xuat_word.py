@@ -198,18 +198,15 @@ def trang_bia(doc: Document, dong_bia: list[str]) -> None:
 
 
 def muc_luc(doc: Document) -> None:
-    p = doc.add_paragraph("MỤC LỤC", style="Heading 1")
+    # Định dạng tay (không dùng Heading 1) để dòng "MỤC LỤC" không lọt vào chính mục lục.
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.page_break_before = True
-    # Không đưa chính dòng "MỤC LỤC" vào mục lục.
-    p.paragraph_format.element.get_or_add_pPr().append(_muc_dan_dong(9))
+    p.paragraph_format.space_after = Pt(12)
+    r = p.add_run("MỤC LỤC")
+    r.bold, r.font.size = True, Pt(16)
     _truong(doc.add_paragraph(), 'TOC \\o "1-3" \\h \\z \\u',
             "Nhấn chuột phải → Update Field (hoặc F9) để cập nhật mục lục.")
-
-
-def _muc_dan_dong(muc: int):
-    el = OxmlElement("w:outlineLvl")
-    el.set(qn("w:val"), str(muc))
-    return el
 
 
 def bang_md(doc: Document, dong: list[str]) -> None:
@@ -281,8 +278,9 @@ def so_do(doc: Document, dem: DemHinh, chu_thich: str) -> None:
     if anh.exists():
         from PIL import Image
         w, h = Image.open(anh).size
-        rong = min(RONG_TRANG, Cm(16 * min(1.0, w / 1600)))
-        cao_toi_da = Cm(21)
+        # Ảnh chụp ở tỉ lệ 2x, chữ 20px: 0,0105 cm/px cho chữ cỡ khoảng 11pt.
+        rong = min(RONG_TRANG, Cm(w * 0.0105))
+        cao_toi_da = Cm(23)
         if rong * h / w > cao_toi_da:
             rong = int(cao_toi_da * w / h)
         p.add_run().add_picture(str(anh), width=rong)

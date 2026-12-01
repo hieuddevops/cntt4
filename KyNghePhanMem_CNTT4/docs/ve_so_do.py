@@ -26,9 +26,11 @@ HTML = """<!doctype html><html><head><meta charset="utf-8">
 <script src="mermaid.min.js"></script></head><body>
 <pre class="mermaid">{ma}</pre>
 <script>
-mermaid.initialize({{startOnLoad:false, theme:'default',
-  themeVariables:{{fontFamily:'Times New Roman', fontSize:'18px'}},
-  flowchart:{{htmlLabels:true}}, securityLevel:'loose'}});
+mermaid.initialize({{startOnLoad:false, theme:'neutral',
+  themeVariables:{{fontFamily:'Times New Roman', fontSize:'20px'}},
+  flowchart:{{htmlLabels:true, nodeSpacing:30, rankSpacing:32, padding:10}},
+  sequence:{{actorMargin:30, messageMargin:28, boxMargin:6}},
+  securityLevel:'loose'}});
 mermaid.run().then(()=>document.body.setAttribute('data-xong','1'))
   .catch(e=>{{document.body.innerHTML='<p id="loi">LOI '+e.message+'</p>'}});
 </script></body></html>"""
@@ -49,6 +51,9 @@ def cat_le_trang(anh: Image.Image) -> Image.Image:
 
 def ve(stt: int, ma: str) -> Path:
     ten = f"so_do_{stt:02d}"
+    if ma.lstrip().startswith("classDiagram"):
+        # Nhãn HTML làm tên phương thức dài tự xuống dòng và đè lên nhau.
+        ma = '%%{init: {"htmlLabels": false, "class": {"htmlLabels": false}}}%%\n' + ma
     (TAM_LINUX / f"{ten}.html").write_text(
         HTML.format(ma=ma.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")),
         encoding="utf-8",
@@ -62,7 +67,7 @@ def ve(stt: int, ma: str) -> Path:
         loi = re.search(r'<body><p id="loi">(.*?)</p>', dom)
         raise RuntimeError(f"Sơ đồ {stt} lỗi: {loi.group(1) if loi else 'không vẽ được'}")
     anh_tam = f"{TAM_WINDOWS}\\{ten}.png"
-    subprocess.run(chung + ["--force-device-scale-factor=2", "--window-size=1400,2600",
+    subprocess.run(chung + ["--force-device-scale-factor=2", "--window-size=1400,4200",
                             f"--screenshot={anh_tam}", url],
                    capture_output=True, timeout=120, check=True)
     dich = THU_MUC_HINH / f"{ten}.png"

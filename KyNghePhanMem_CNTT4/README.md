@@ -49,12 +49,12 @@ Lần chạy đầu, ứng dụng tự tạo `data/phongtro.db` với dữ liệ
 
 ## Xuất báo cáo ra Word
 
-Bản Word có sẵn ở [docs/BaoCao.docx](docs/BaoCao.docx). Sau khi sửa `docs/BaoCao.md`, tạo lại bằng:
+Bản Word không lưu trong repo; tạo từ `docs/BaoCao.md` bằng:
 
 ```bash
 pip install python-docx pillow
 python docs/ve_so_do.py     # vẽ lại sơ đồ Mermaid ra docs/hinh/ (cần Microsoft Edge trên Windows, chạy từ WSL)
-python docs/xuat_word.py    # tạo docs/BaoCao.docx
+python docs/xuat_word.py    # tạo docs/BaoCao.docx (không commit)
 ```
 
 Mở file trong Word, nhấn chuột phải vào mục lục → **Update Field** để cập nhật số trang.
