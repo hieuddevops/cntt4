@@ -61,7 +61,4 @@ Mở file trong Word, nhấn chuột phải vào mục lục → **Update Field*
 
 ## Triển khai lên web (Streamlit Community Cloud)
 
-1. Vào https://share.streamlit.io → **Create app** → chọn repo `hieuddevops/cntt4`, nhánh `main`.
-2. **Main file path:** `KyNghePhanMem_CNTT4/app.py` → **Deploy**.
-
-Lưu ý: CSDL SQLite trên Streamlit Cloud được tạo lại (về dữ liệu mẫu) mỗi khi ứng dụng khởi động lại.
+https://kynghephanmem-cntt4-n1.streamlit.app/
