@@ -8,10 +8,10 @@
 
 | STT | Lớp   | Mã sinh viên | Họ và tên        |
 |:---:|:-----:|:------------:|------------------|
-| 1   | CNTT4 | 26ACN001     | Nguyễn Bá Đạt    |
+| 1   | CNTT4 | 26ACN021     | Đào Đức Hiếu     |
 | 2   | CNTT4 | 26BCN009     | Trần Đức Hải     |
 | 3   | CNTT4 | 26ACN020     | Nguyễn Văn Hiến  |
-| 4   | CNTT4 | 26ACN021     | Đào Đức Hiếu     |
+| 4   | CNTT4 | 26ACN001     | Nguyễn Bá Đạt    |
 | 5   | CNTT4 | 26BCN010     | Hà Huy Hoàng     |
 | 6   | CNTT4 | 26BCN011     | Trần Đăng Khoa   |
 
