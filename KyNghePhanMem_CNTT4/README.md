@@ -46,3 +46,22 @@ Lần chạy đầu, ứng dụng tự tạo `data/phongtro.db` với dữ liệ
 **Chủ trọ:** tổng quan và sơ đồ phòng · quản lý phòng · người thuê · lập/kết thúc hợp đồng · ghi chỉ số điện nước (tự lấy chỉ số cũ) · lập hóa đơn cả tháng (tính tiền phòng theo ngày khi vào/ra giữa tháng) · xác nhận thanh toán · theo dõi nợ quá hạn · xử lý sự cố · báo cáo doanh thu · cấu hình đơn giá.
 
 **Người thuê:** xem thông tin phòng · xem hóa đơn và số tiền còn nợ · báo sự cố.
+
+## Xuất báo cáo ra Word
+
+Bản Word có sẵn ở [docs/BaoCao.docx](docs/BaoCao.docx). Sau khi sửa `docs/BaoCao.md`, tạo lại bằng:
+
+```bash
+pip install python-docx pillow
+python docs/ve_so_do.py     # vẽ lại sơ đồ Mermaid ra docs/hinh/ (cần Microsoft Edge trên Windows, chạy từ WSL)
+python docs/xuat_word.py    # tạo docs/BaoCao.docx
+```
+
+Mở file trong Word, nhấn chuột phải vào mục lục → **Update Field** để cập nhật số trang.
+
+## Triển khai lên web (Streamlit Community Cloud)
+
+1. Vào https://share.streamlit.io → **Create app** → chọn repo `hieuddevops/cntt4`, nhánh `main`.
+2. **Main file path:** `KyNghePhanMem_CNTT4/app.py` → **Deploy**.
+
+Lưu ý: CSDL SQLite trên Streamlit Cloud được tạo lại (về dữ liệu mẫu) mỗi khi ứng dụng khởi động lại.

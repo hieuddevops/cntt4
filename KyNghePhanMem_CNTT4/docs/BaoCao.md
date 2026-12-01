@@ -678,7 +678,7 @@ classDiagram
 
 ### 3.5. Biểu đồ trạng thái
 
-**Phòng**
+**Biểu đồ trạng thái của Phòng**
 
 ```mermaid
 stateDiagram-v2
@@ -693,7 +693,7 @@ stateDiagram-v2
     BaoTri : Bảo trì
 ```
 
-**Hóa đơn**
+**Biểu đồ trạng thái của Hóa đơn**
 
 ```mermaid
 stateDiagram-v2
